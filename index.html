@@ -14,31 +14,92 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>Responde Mensagens</title>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
-
     <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <header>
+        <h1>Responde Mensagens</h1>
+        <p>Digite algo e receba uma resposta rápida.</p>
+      </header>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
-
-        <button type="submit">Converter em reais</button>
-      </form>
-
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
+      <section class="chat">
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form id="chat-form">
+          <label for="message">Mensagem</label>
+          <div class="input-row">
+            <input
+              type="text"
+              name="message"
+              id="message"
+              placeholder="Escreva sua mensagem..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Enviar</button>
+          </div>
+        </form>
+      </section>
     </main>
+
+    <script>
+      const form = document.getElementById("chat-form");
+      const input = document.getElementById("message");
+      const messages = document.getElementById("messages");
+
+      const quickReplies = [
+        "Entendi! Quer contar um pouco mais?",
+        "Legal! Posso ajudar com outra coisa?",
+        "Boa ideia. Vamos seguir assim!",
+        "Obrigada por compartilhar.",
+        "Certo! Estou aqui para responder.",
+      ];
+
+      const keywordReplies = {
+        oi: "Oi! Como posso ajudar hoje?",
+        olá: "Olá! Em que posso ajudar?",
+        ajuda: "Claro! Diga o que você precisa.",
+        obrigado: "De nada! :)",
+        valeu: "Sempre à disposição!",
+      };
+
+      const addMessage = (text, type) => {
+        const bubble = document.createElement("div");
+        bubble.className = `message ${type}`;
+        bubble.textContent = text;
+        messages.appendChild(bubble);
+        messages.scrollTop = messages.scrollHeight;
+      };
+
+      const getReply = (text) => {
+        const normalized = text.trim().toLowerCase();
+        const keyword = Object.keys(keywordReplies).find((key) =>
+          normalized.includes(key)
+        );
+
+        if (keyword) {
+          return keywordReplies[keyword];
+        }
+
+        const randomIndex = Math.floor(Math.random() * quickReplies.length);
+        return quickReplies[randomIndex];
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage(text, "user");
+        input.value = "";
+        input.focus();
+
+        window.setTimeout(() => {
+          addMessage(getReply(text), "bot");
+        }, 400);
+      });
+
+      addMessage("Olá! Escreva sua mensagem para começar.", "bot");
+    </script>
   </body>
 </html>
