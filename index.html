@@ -19,6 +19,24 @@
   <body>
     <img src="./img/logo.svg" alt="Convert logo" />
 
+    <!-- Chat do Agente -->
+    <div id="agent-chat" class="agent-chat">
+      <div class="agent-header">
+        <h3>Assistente Virtual</h3>
+        <button id="toggle-chat" class="toggle-chat">_</button>
+      </div>
+      <div class="agent-messages" id="agent-messages"></div>
+      <div class="agent-input-container">
+        <input
+          type="text"
+          id="agent-input"
+          class="agent-input"
+          placeholder="Digite sua mensagem..."
+        />
+        <button id="send-message" class="send-message">Enviar</button>
+      </div>
+    </div>
+
     <main>
       <form>
         <label for="amount">valor</label>
@@ -40,5 +58,8 @@
         <h1 id="result">486,00 Reais</h1>
       </footer>
     </main>
+
+    <script src="agent.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
