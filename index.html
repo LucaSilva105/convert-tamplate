@@ -33,6 +33,7 @@
         </select>
 
         <button type="submit">Converter em reais</button>
+        <button type="button" id="whatsapp-btn">Compartilhar no WhatsApp</button>
       </form>
 
       <footer>
@@ -40,5 +41,54 @@
         <h1 id="result">486,00 Reais</h1>
       </footer>
     </main>
+    <script>
+      const form = document.querySelector("form");
+      const amountInput = document.getElementById("amount");
+      const currencySelect = document.getElementById("currency");
+      const resultSpan = document.getElementById("description");
+      const resultH1 = document.getElementById("result");
+      const footer = document.querySelector("footer");
+      const whatsappBtn = document.getElementById("whatsapp-btn");
+
+      const exchangeRates = {
+        USD: 4.86,
+        EUR: 5.26,
+        GBP: 6.15,
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const amount = parseFloat(amountInput.value);
+        const currency = currencySelect.value;
+        const rate = exchangeRates[currency];
+        const result = (amount * rate).toFixed(2).replace(".", ",");
+
+        const currencySymbols = { USD: "US$", EUR: "€", GBP: "£" };
+        const symbol = currencySymbols[currency];
+
+        resultSpan.textContent = `${symbol} 1 = R$ ${rate.toFixed(2).replace(".", ",")}`;
+        resultH1.textContent = `R$ ${result} Reais`;
+
+        footer.classList.add("show-result");
+      });
+
+      whatsappBtn.addEventListener("click", () => {
+        const amount = amountInput.value;
+        const currency = currencySelect.value;
+        
+        if (!amount || !currency) {
+          alert("Por favor, faça uma conversão primeiro.");
+          return;
+        }
+
+        const rate = exchangeRates[currency];
+        const result = (parseFloat(amount) * rate).toFixed(2).replace(".", ",");
+        
+        const message = `Conversão: ${amount} ${currency} = R$ ${result} Reais`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        
+        window.open(whatsappUrl, "_blank");
+      });
+    </script>
   </body>
 </html>

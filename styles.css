@@ -126,8 +126,13 @@ button:hover {
   background-color: #4a5dcd;
 }
 
-button:focus {
-  outline: 1.5px solid #4a5dcd;
+#whatsapp-btn {
+  background-color: #25d366;
+  margin-top: 1rem;
+}
+
+#whatsapp-btn:hover {
+  background-color: #1da851;
 }
 
 footer {
