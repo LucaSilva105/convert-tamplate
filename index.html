@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,31 +14,43 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>Mensageiro</title>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
+    <img src="./img/logo.svg" alt="Logo" />
 
     <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <div class="chat-header">
+        <h2>Chat de Mensagens</h2>
+        <span class="status online">Online</span>
+      </div>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
+      <div class="messages-container" id="messagesContainer">
+        <div class="message received">
+          <div class="message-content">
+            <p>Olá! Como posso te ajudar hoje?</p>
+            <span class="timestamp">10:30</span>
+          </div>
+        </div>
+      </div>
 
-        <button type="submit">Converter em reais</button>
+      <form id="messageForm" class="message-form">
+        <input 
+          type="text" 
+          name="message" 
+          id="messageInput" 
+          placeholder="Digite sua mensagem..." 
+          required 
+          autocomplete="off"
+        />
+        <button type="submit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="currentColor"/>
+          </svg>
+        </button>
       </form>
-
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
     </main>
+
+    <script src="app.js"></script>
   </body>
 </html>
