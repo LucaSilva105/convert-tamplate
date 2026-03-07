@@ -14,30 +14,36 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>WhatsApp Respostas</title>
   </head>
   <body>
     <img src="./img/logo.svg" alt="Convert logo" />
 
     <main>
       <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+        <label for="amount">mensagem</label>
+        <input
+          type="text"
+          name="amount"
+          id="amount"
+          placeholder="Digite a resposta"
+          required
+        />
 
-        <label for="currency">moeda</label>
+        <label for="currency">canal</label>
         <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
+          <option value="" disabled selected hidden>Selecione o canal</option>
+          <option value="WHATSAPP">WhatsApp</option>
+          <option value="INSTAGRAM">Instagram</option>
+          <option value="EMAIL">E-mail</option>
         </select>
 
-        <button type="submit">Converter em reais</button>
+        <button type="submit">Responder mensagens no WhatsApp</button>
       </form>
 
       <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
+        <span id="description">Canal selecionado: WhatsApp</span>
+        <h1 id="result">Envie respostas rápidas e claras</h1>
       </footer>
     </main>
   </body>
