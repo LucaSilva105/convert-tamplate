@@ -5,7 +5,7 @@
 }
 
 :root {
-  font-family: "Inter", sans-serif;
+  font-family: "Roboto", sans-serif;
   font-size: 16px;
 }
 
@@ -19,144 +19,412 @@
 
 ::-webkit-scrollbar-thumb {
   background-color: #2f3279;
+  border-radius: 4px;
 }
 
 body {
   width: 100%;
-  height: 100vh;
-
-  background-image: url("./img/bg.png");
-  background-size: contain;
-
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0e0f25 0%, #1f2151 100%);
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
-
-  gap: 3.12rem;
-
+  align-items: center;
+  padding: 2rem 1rem;
   color: #f1f2f6;
 }
 
-main {
-  width: 480px;
-  border-radius: 1.5rem;
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
 
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #f1f2f6;
+}
+
+.header p {
+  color: #b2b8de;
+  font-size: 1rem;
+}
+
+main {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.messages-container {
+  background-color: #141534;
   border: 1px solid #2f3279;
-  overflow-y: hidden;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 250px;
+  color: #7d8dec;
+  text-align: center;
+  font-style: italic;
+}
+
+.message-card {
+  background-color: #1f2151;
+  border: 1px solid #2f3279;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.message-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(47, 50, 121, 0.3);
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.message-sender {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sender-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a5dcd, #2f34ab);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.message-sender strong {
+  color: #f1f2f6;
+  font-size: 1rem;
+}
+
+.message-time {
+  color: #7d8dec;
+  font-size: 0.875rem;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.message-body {
+  margin: 1rem 0;
+  color: #f1f2f6;
+  line-height: 1.5;
+}
+
+.message-body p {
+  word-wrap: break-word;
+}
+
+.message-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-reply,
+.btn-delete {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reply {
+  background-color: #2f34ab;
+  color: #f1f2f6;
+}
+
+.btn-reply:hover {
+  background-color: #4a5dcd;
+}
+
+.btn-delete {
+  background-color: #3d1f47;
+  color: #f1f2f6;
+}
+
+.btn-delete:hover {
+  background-color: #5a2d66;
+}
+
+.replies {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2f3279;
+}
+
+.replies-header {
+  margin-bottom: 0.75rem;
+  color: #7d8dec;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.reply-card {
+  background-color: #141534;
+  border-left: 3px solid #4a5dcd;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.reply-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.reply-time {
+  color: #7d8dec;
+  font-size: 0.75rem;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.btn-delete-reply {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.25rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-delete-reply:hover {
+  opacity: 1;
+}
+
+.reply-card p {
+  color: #f1f2f6;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 form {
   background-color: #141534;
+  border: 1px solid #2f3279;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
 
-  display: flex;
-  flex-direction: column;
-
-  padding: 3.5rem 4rem;
+.form-group {
+  margin-bottom: 1rem;
 }
 
 label {
+  display: block;
   font-size: 0.75rem;
   color: #b2b8de;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
-  margin-top: 1.25rem;
+  font-weight: 500;
 }
 
 input,
-select {
+textarea {
+  width: 100%;
   outline: 0;
-
   color: #f1f2f6;
   border: 1px solid #1f2151;
   border-radius: 0.5rem;
-
   background-color: #0e0f25;
-  padding: 1.25rem 1rem;
-
-  font-family: "Inter", sans-serif;
+  padding: 0.875rem 1rem;
+  font-family: "Roboto", sans-serif;
   font-size: 1rem;
+  transition: border-color 0.2s;
 }
 
-select {
-  -moz-appearance: none;
-  -webkit-appearance: none;
-  appearance: none;
-
-  background: url("./img/chevron-down.svg") no-repeat;
-  background-position: calc(100% - 0.75rem) center !important;
-  background-color: #0e0f25;
-
-  cursor: pointer;
-  font-size: 1rem;
+textarea {
+  resize: vertical;
+  min-height: 80px;
 }
 
 input::placeholder,
-select:invalid,
-option {
-  color: #b2b8de;
+textarea::placeholder {
+  color: #7d8dec;
 }
 
 input:focus,
-select:focus {
-  border: 1px solid #4a5dcd;
+textarea:focus {
+  border-color: #4a5dcd;
 }
 
-button {
-  height: 3.25rem;
-
+button[type="submit"] {
+  width: 100%;
+  height: 3rem;
   background-color: #2f34ab;
-
   border: none;
   border-radius: 0.5rem;
-
   color: #f1f2f6;
-
-  font-family: "Inter", sans-serif;
+  font-family: "Roboto", sans-serif;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
-
-  margin-top: 3rem;
-  outline: 0;
+  margin-top: 0.5rem;
 }
 
-button:hover {
+button[type="submit"]:hover {
   background-color: #4a5dcd;
 }
 
-button:focus {
-  outline: 1.5px solid #4a5dcd;
+button[type="submit"]:active {
+  transform: translateY(1px);
 }
 
-footer {
-  background-color: #1f2151;
-  padding: 2.5rem;
-  max-height: 196px;
-
-  text-align: center;
-  display: none;
-
-  overflow-y: scroll;
+.reply-section {
+  background-color: #141534;
+  border: 1px solid #2f3279;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  animation: slideIn 0.3s ease-out;
 }
 
-.show-result {
-  display: block;
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-footer span {
-  color: #7d8dec;
-  font-size: 1rem;
-  font-family: "IBM Plex Mono", monospace;
-  margin-bottom: 0.5rem;
-  line-height: 1.25rem;
-}
-
-footer h1 {
+.reply-section h3 {
   color: #f1f2f6;
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 3rem;
-  word-break: break-all;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.replying-to {
+  background-color: #1f2151;
+  border-left: 3px solid #4a5dcd;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.replying-to strong {
+  color: #7d8dec;
+  font-size: 0.875rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.replying-to p {
+  color: #f1f2f6;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.reply-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-send,
+.btn-cancel {
+  flex: 1;
+  height: 2.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-send {
+  background-color: #2f34ab;
+  color: #f1f2f6;
+}
+
+.btn-send:hover {
+  background-color: #4a5dcd;
+}
+
+.btn-cancel {
+  background-color: #3d1f47;
+  color: #f1f2f6;
+}
+
+.btn-cancel:hover {
+  background-color: #5a2d66;
+}
+
+.feedback {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: #2f34ab;
+  color: #f1f2f6;
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease-out;
+  z-index: 1000;
+}
+
+.feedback.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  main {
+    max-width: 100%;
+  }
+
+  .message-actions {
+    flex-direction: column;
+  }
+
+  .reply-actions {
+    flex-direction: column;
+  }
+
+  .btn-reply,
+  .btn-delete,
+  .btn-send,
+  .btn-cancel {
+    width: 100%;
+  }
 }

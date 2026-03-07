@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,31 +14,66 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>Responder Mensagens</title>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
+    <div class="header">
+      <h1>📱 Responder Mensagens</h1>
+      <p>Gerencie suas conversas de forma simples</p>
+    </div>
 
     <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <div class="messages-container" id="messagesContainer">
+        <div class="empty-state">
+          <p>Nenhuma mensagem ainda. Envie uma mensagem para começar!</p>
+        </div>
+      </div>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
+      <form id="messageForm">
+        <div class="form-group">
+          <label for="senderName">Nome do Remetente</label>
+          <input
+            type="text"
+            name="senderName"
+            id="senderName"
+            placeholder="Digite seu nome"
+            required
+          />
+        </div>
 
-        <button type="submit">Converter em reais</button>
+        <div class="form-group">
+          <label for="message">Mensagem</label>
+          <textarea
+            name="message"
+            id="message"
+            placeholder="Digite sua mensagem..."
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">Enviar Mensagem</button>
       </form>
 
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
+      <div class="reply-section" id="replySection" style="display: none;">
+        <h3>Responder Mensagem</h3>
+        <div class="replying-to" id="replyingTo"></div>
+        <form id="replyForm">
+          <textarea
+            name="replyMessage"
+            id="replyMessage"
+            placeholder="Digite sua resposta..."
+            rows="3"
+            required
+          ></textarea>
+          <div class="reply-actions">
+            <button type="submit" class="btn-send">Enviar Resposta</button>
+            <button type="button" class="btn-cancel" id="cancelReply">Cancelar</button>
+          </div>
+        </form>
+      </div>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>
