@@ -14,31 +14,34 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>Mensagens</title>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
+    <img src="./img/logo.svg" alt="Logo" />
 
     <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <div class="chat-header">
+        <h2>Mensagens</h2>
+      </div>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
+      <div id="messages" class="messages-container">
+        <div class="message received">
+          <div class="message-content">Olá! Como posso ajudar?</div>
+          <div class="message-time">Agora</div>
+        </div>
+      </div>
 
-        <button type="submit">Converter em reais</button>
+      <form id="message-form">
+        <input 
+          type="text" 
+          id="message-input" 
+          placeholder="Digite sua mensagem..." 
+          autocomplete="off"
+          required 
+        />
+        <button type="submit">Enviar</button>
       </form>
-
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
     </main>
   </body>
 </html>
