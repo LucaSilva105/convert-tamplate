@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,31 +14,54 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>App de Mensagens</title>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
+    <div class="container">
+      <header>
+        <img src="./img/logo.svg" alt="Logo" class="logo" />
+        <h1>App de Mensagens</h1>
+      </header>
 
-    <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <main>
+        <div class="chat-container">
+          <div class="messages-area" id="messagesArea">
+            <div class="welcome-message">
+              <p>👋 Bem-vindo ao App de Mensagens!</p>
+              <p>Envie uma mensagem e receba uma resposta automática.</p>
+            </div>
+          </div>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
+          <form class="message-form" id="messageForm">
+            <input
+              type="text"
+              id="messageInput"
+              placeholder="Digite sua mensagem..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
 
-        <button type="submit">Converter em reais</button>
-      </form>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Mensagens Enviadas</span>
+            <span class="stat-value" id="sentCount">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Respostas Recebidas</span>
+            <span class="stat-value" id="receivedCount">0</span>
+          </div>
+        </div>
+      </main>
+    </div>
 
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
-    </main>
+    <script src="app.js"></script>
   </body>
 </html>
