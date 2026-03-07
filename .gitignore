@@ -1,0 +1,71 @@
+# WhatsApp Message Responder - .gitignore
+
+# Dependências
+node_modules/
+package-lock.json
+yarn.lock
+
+# Sessões do WhatsApp (contém dados sensíveis!)
+.wwebjs_auth/
+.wwebjs_cache/
+session/
+auth_info_baileys/
+
+# Variáveis de Ambiente
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
+whatsapp.log
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup
+backups/
+*.backup
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# QR Codes gerados
+qr-codes/
+*.png
+*.jpg
+*.jpeg
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Build
+dist/
+build/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
