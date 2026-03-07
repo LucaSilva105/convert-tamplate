@@ -5,7 +5,7 @@
 }
 
 :root {
-  font-family: "Inter", sans-serif;
+  font-family: "Roboto", sans-serif;
   font-size: 16px;
 }
 
@@ -19,144 +19,159 @@
 
 ::-webkit-scrollbar-thumb {
   background-color: #2f3279;
+  border-radius: 4px;
 }
 
 body {
   width: 100%;
   height: 100vh;
-
   background-image: url("./img/bg.png");
-  background-size: contain;
-
+  background-size: cover;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  gap: 1.5rem;
+  color: #f1f2f6;
+}
 
-  gap: 3.12rem;
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
+.header img {
+  width: 48px;
+  height: 48px;
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
   color: #f1f2f6;
 }
 
 main {
   width: 480px;
-  border-radius: 1.5rem;
-
+  height: 600px;
+  border-radius: 1rem;
   border: 1px solid #2f3279;
-  overflow-y: hidden;
-}
-
-form {
-  background-color: #141534;
-
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-
-  padding: 3.5rem 4rem;
+  background-color: #0e0f25;
 }
 
-label {
-  font-size: 0.75rem;
+.chat-container {
+  flex: 1;
+  background-color: #141534;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  max-width: 70%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message .time {
+  font-size: 0.7rem;
   color: #b2b8de;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  margin-top: 1.25rem;
+  margin-top: 0.25rem;
+  display: block;
+  text-align: right;
 }
 
-input,
-select {
-  outline: 0;
+.message.sent {
+  background-color: #2f34ab;
+  align-self: flex-end;
+  margin-left: auto;
+}
 
+.message.received {
+  background-color: #1f2151;
+  align-self: flex-start;
+}
+
+#message-form {
+  background-color: #0e0f25;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: 1px solid #1f2151;
+}
+
+#message-input {
+  flex: 1;
+  outline: 0;
   color: #f1f2f6;
   border: 1px solid #1f2151;
-  border-radius: 0.5rem;
-
-  background-color: #0e0f25;
-  padding: 1.25rem 1rem;
-
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
+  border-radius: 1.5rem;
+  background-color: #141534;
+  padding: 0.75rem 1.25rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
 }
 
-select {
-  -moz-appearance: none;
-  -webkit-appearance: none;
-  appearance: none;
-
-  background: url("./img/chevron-down.svg") no-repeat;
-  background-position: calc(100% - 0.75rem) center !important;
-  background-color: #0e0f25;
-
-  cursor: pointer;
-  font-size: 1rem;
+#message-input::placeholder {
+  color: #7d8dec;
 }
 
-input::placeholder,
-select:invalid,
-option {
-  color: #b2b8de;
-}
-
-input:focus,
-select:focus {
+#message-input:focus {
   border: 1px solid #4a5dcd;
 }
 
-button {
-  height: 3.25rem;
-
+#message-form button {
+  width: 48px;
+  height: 48px;
   background-color: #2f34ab;
-
   border: none;
-  border-radius: 0.5rem;
-
+  border-radius: 50%;
   color: #f1f2f6;
-
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
-
-  margin-top: 3rem;
-  outline: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-button:hover {
+#message-form button:hover {
   background-color: #4a5dcd;
 }
 
-button:focus {
-  outline: 1.5px solid #4a5dcd;
+#message-form button:focus {
+  outline: 2px solid #4a5dcd;
 }
 
-footer {
-  background-color: #1f2151;
-  padding: 2.5rem;
-  max-height: 196px;
-
-  text-align: center;
-  display: none;
-
-  overflow-y: scroll;
-}
-
-.show-result {
-  display: block;
-}
-
-footer span {
-  color: #7d8dec;
-  font-size: 1rem;
-  font-family: "IBM Plex Mono", monospace;
-  margin-bottom: 0.5rem;
-  line-height: 1.25rem;
-}
-
-footer h1 {
-  color: #f1f2f6;
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 3rem;
-  word-break: break-all;
+#message-form button svg {
+  width: 20px;
+  height: 20px;
 }

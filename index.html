@@ -14,31 +14,38 @@
 
     <link rel="stylesheet" href="styles.css" />
 
-    <title>Convert</title>
+    <title>WhatsApp</title>
   </head>
   <body>
-    <img src="./img/logo.svg" alt="Convert logo" />
+    <div class="header">
+      <img src="./img/logo.svg" alt="WhatsApp logo" />
+      <h2>WhatsApp Chat</h2>
+    </div>
 
     <main>
-      <form>
-        <label for="amount">valor</label>
-        <input type="text" name="amount" id="amount" placeholder="0" required />
+      <div id="chat-container" class="chat-container">
+        <div class="message received">
+          <p>Olá! Como posso ajudar?</p>
+          <span class="time">10:30</span>
+        </div>
+      </div>
 
-        <label for="currency">moeda</label>
-        <select name="currency" id="currency" required>
-          <option value="" disabled selected hidden>Selecione a moeda</option>
-          <option value="USD">Dólar Americano</option>
-          <option value="EUR">Euro</option>
-          <option value="GBP">Libra Esterlina</option>
-        </select>
-
-        <button type="submit">Converter em reais</button>
+      <form id="message-form">
+        <input 
+          type="text" 
+          id="message-input" 
+          placeholder="Digite uma mensagem..." 
+          autocomplete="off"
+          required 
+        />
+        <button type="submit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="currentColor"/>
+          </svg>
+        </button>
       </form>
-
-      <footer>
-        <span id="description">US$ 1 = R$ 4,86</span>
-        <h1 id="result">486,00 Reais</h1>
-      </footer>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>
